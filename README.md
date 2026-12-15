@@ -26,6 +26,12 @@
 
 [자재 입고 시안 열기 ↗](https://ps-neko.github.io/mobile-mockup/#inventory)에서 **고정 클램프**를 골라 11개를 등록한 뒤 **관리자로 전환**해 보세요. 관리자는 1개 차이를 보고 재확인을 요청할 수 있습니다. 같은 창에서 담당자로 돌아가 12개로 수정하면 승인 결과까지 확인할 수 있습니다.
 
+| 예시 | 화면 수 | 원본 | HTML 파일 |
+| --- | ---: | --- | --- |
+| [회의실 예약 기본형](https://ps-neko.github.io/mobile-mockup/#starter) | 3 | [시작 템플릿](./skills/mobile-mockup/templates/starter/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Meeting-Room.html) |
+| [공예 수업 예약](https://ps-neko.github.io/mobile-mockup/#studio) | 4 | [예약과 금액 계산](./examples/studio/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Studio-Booking.html) |
+| [자재 입고 및 검토](https://ps-neko.github.io/mobile-mockup/#inventory) | 8 | [역할별 검토](./examples/inventory/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/skills/mobile-mockup/Mobile-Review.html) |
+
 세 예시는 가상 데이터를 씁니다. 실제 예약·결제·입고 처리는 일어나지 않으며, 입력값은 새로고침하면 초기화됩니다.
 
 ## 설치
@@ -52,28 +58,6 @@ codex plugin add mobile-mockup@ps-neko-mobile
 
 </details>
 
-## 내 앱에 쓰기
-
-만들 때는 **누가 어떤 작업을 끝내야 하는지**, 고칠 때는 **어디까지 바꿀지** 적으면 됩니다.
-
-```text
-$mobile-mockup 회의실 예약 앱을 만들어 줘. 직원이 빈 시간을 찾고,
-방과 시작 시간을 고른 뒤 예약 결과에서 시간을 바꿀 수 있게 해 줘.
-```
-
-```text
-$mobile-mockup 첨부한 앱의 로그인 화면만 수정해 줘.
-사번 입력과 작업반 선택 방식을 비교하게 하고, 로그인 이후 화면은 유지해 줘.
-```
-
-| 예시 | 화면 수 | 원본 | HTML 파일 |
-| --- | ---: | --- | --- |
-| [회의실 예약 기본형](https://ps-neko.github.io/mobile-mockup/#starter) | 3 | [시작 템플릿](./skills/mobile-mockup/templates/starter/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Meeting-Room.html) |
-| 공예 수업 예약 | 4 | [예약과 금액 계산](./examples/studio/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Studio-Booking.html) |
-| 자재 입고 및 검토 | 8 | [역할별 검토](./examples/inventory/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/skills/mobile-mockup/Mobile-Review.html) |
-
-[스킬 지침](./skills/mobile-mockup/SKILL.md) · [제작·검토 기준](./skills/mobile-mockup/Mobile-Review-Guide.md) · [의견 남기기](https://github.com/Ps-Neko/mobile-mockup/issues/new/choose)
-
 ## 어디를 고치면 되나요?
 
 새 앱은 [회의실 예약 기본형](https://ps-neko.github.io/mobile-mockup/#starter)에서 시작할 수 있습니다. **마루 → 15:00 → 예약 확정하기 → 시간 변경**을 눌러 보세요. 방은 유지하고 시간만 바꿀 수 있습니다.
@@ -86,6 +70,8 @@ $mobile-mockup 첨부한 앱의 로그인 화면만 수정해 줘.
 | 모든 앱의 화면 목록·전체 보기·휴대폰 틀 수정 | [공통 코드](./skills/mobile-mockup/foundation/) |
 | 직접 HTML 만들기 | [제작 방법](./skills/mobile-mockup/references/build.md) · [제작 도구](./skills/mobile-mockup/scripts/) |
 | 예시 수정 후 동작 확인 | [기여 안내](./CONTRIBUTING.md) · [자동 테스트](./tests/) |
+
+[스킬 지침](./skills/mobile-mockup/SKILL.md) · [제작·검토 기준](./skills/mobile-mockup/Mobile-Review-Guide.md) · [의견 남기기](https://github.com/Ps-Neko/mobile-mockup/issues/new/choose)
 
 ## 제작 배경
 
