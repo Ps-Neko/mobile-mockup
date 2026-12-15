@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; form-action 'none'; base-uri 'none'">
+<title>MOYA · 주말의 공예실</title>
+<style>
+/* 검토 화면 공통 스타일 · 모바일 시안 표준 */
+:root{--bg:#f4f6f9;--navy:#192f50;--ink:#13233c;--blue:#254c7c;--yellow:#ffca22;--muted:#61738b;--line:#dfe6ef;--accent:#1655b5;--teal:#008391;--font:'Pretendard Variable','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);font-family:var(--font);font-synthesis:weight}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,h1,h2,h3,p,figure,ol,dl,dd{margin:0}
+body{background:#edf2f8;letter-spacing:-.028em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit;line-height:1.35}
+button{cursor:pointer;border:0;padding:0;background:none;text-align:inherit;touch-action:manipulation}button:disabled{cursor:default}button:active{filter:brightness(.95)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5489ce85;outline-offset:1px}
+svg,.logo{flex:none;vertical-align:middle}.logo{display:block;border-radius:22%;box-shadow:0 0 0 1px #142b4916}
+input,textarea,select{min-width:0;background:#fff}input::placeholder,textarea::placeholder{color:#8493a7}img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.device{container-type:size;position:relative;overflow:hidden;background:var(--bg);width:390px;height:844px;color:var(--ink);font:450 15px/1.43 var(--font);letter-spacing:-.027em;isolation:isolate}
+.screen{height:100%;width:100%;display:flex;flex-direction:column;position:relative;min-width:0}
+.scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
+.bar,.inline,.headBrand,.flexBetween,.iconBtn,.sectionLine,.sectionLine button,.actionRow,.caseFlags,.compact,.tag,.counts,.waiting,.filters,.dueLine,.steps,.baseNav,.baseNav span,.primary,.gold,.outline,.inputBox,.textBtn,.segment,.loginCfg{display:flex;align-items:center}
+.inline{gap:7px}.flexBetween,.sectionLine,.dueLine{justify-content:space-between}.flexBetween,.caseFlags,.actionRow{gap:8px}
+.card{border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.primary,.gold,.outline,.textBtn{align-items:center;justify-content:center;min-height:48px;padding:9px 15px;font-size:15px;font-weight:710;gap:7px;text-align:center;border-radius:10px}
+.primary,.gold,.textBtn{width:100%}.primary{background:var(--blue);color:white}.gold{background:var(--yellow);color:#182033}.outline{background:white;border:1px solid #cbd7e7;color:#213650}
+.textBtn{color:var(--blue);font-size:14px}.iconBtn{justify-content:center;width:42px;height:42px;flex:none}.bar{flex:none;height:55px;padding:0 7px;background:white;border-bottom:1px solid #e5ebf2;gap:0}.headBrand{gap:10px;padding:0 10px;height:100%}
+.bar h1{font-size:17px;letter-spacing:-.04em;font-weight:750}.bell{margin-left:auto;position:relative}.bell i{width:10px;height:10px;background:#dc423b;border:2px solid #fff;position:absolute;right:8px;top:8px;border-radius:50%}
+.baseNav{flex:none;position:relative;z-index:2;background:white;border-top:1px solid #dfe7ef;min-height:74px;align-items:stretch;padding:0 3px 7px;justify-content:space-around}
+.workbench{display:grid;grid-template-columns:minmax(214px,256px) minmax(315px,1fr) minmax(260px,310px);gap:clamp(14px,3vw,54px);height:100dvh;max-width:1350px;margin:auto;padding:18px clamp(16px,3.5vw,58px);align-items:center}
+.leftMenu,.rightMenu{max-height:calc(100dvh - 38px);overflow:auto;scrollbar-width:thin;scrollbar-color:#c2d0e0 transparent}
+.leftMenu{display:flex;flex-direction:column;background:white;padding:20px 13px 12px;border:1px solid #dfe6ef;border-radius:22px;box-shadow:0 3px 9px #10284804}
+.reviewLogo{display:flex;align-items:center;gap:12px;padding:0 6px}.reviewLogo b{display:block;font-size:19px;letter-spacing:-.045em}.reviewLogo small{font-size:13px;color:#66788e;font-weight:520}
+.allScreens{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:17px 2px 2px;background:var(--navy);color:#fff;padding:12px 15px;font-weight:650;font-size:14px;border-radius:10px}.allScreens svg:last-child{margin-left:auto}
+.jumpList{overflow:auto;scrollbar-width:thin;padding:0 2px}.jumpList h4{color:#73869d;font-size:12px;margin:17px 12px 5px;font-weight:600}
+.jumpList button{width:100%;display:flex;min-height:clamp(31px,3.8vh,40px);padding:7px 12px;font-size:14px;font-weight:565;gap:12px;border-radius:8px;align-items:center}.jumpList button span{font-size:12px;color:#8191a4;font-variant-numeric:tabular-nums}
+.jumpList button:hover{background:#f1f5fa}.jumpList button[aria-pressed=true]{background:#e7effc;color:#174d98;font-weight:760}.jumpList button[aria-pressed=true] span{color:#174d98;font-weight:720}
+.stage{display:grid;justify-items:center;align-content:center;gap:19px;padding-top:7px}
+.bezel{position:relative;box-sizing:content-box;overflow:hidden;border-radius:31px;background:white;box-shadow:0 0 0 6px #172940,0 0 0 7px #6c7d8b,0 15px 36px #23385126}
+.bezel .device{transform-origin:top left}.arrowbar{display:flex;gap:10px;align-items:center;justify-content:center}.arrowbar button{font-size:13px;font-weight:660;color:#3f5571;padding:6px 10px}.arrowbar button:hover{color:var(--blue)}
+.noteCard,.tune{background:white;border:1px solid #dfe6ef;border-radius:19px;padding:21px}.reviewLabel{font-size:13px;color:#376097;font-weight:670}.noteCard h2{font-size:23px;margin:7px 0 10px}.noteCard p{font-size:14px;line-height:1.6;color:#4a5d75;margin:0}
+.tune{margin-top:14px;padding-bottom:10px}.tune h3{font-size:17px;display:flex;align-items:center;gap:7px}.tune .flexBetween>button{color:var(--blue);font-size:13px;font-weight:590}.tune .flexBetween{padding-bottom:14px;border-bottom:1px solid var(--line)}.tune .choices>div{margin:15px 0}
+.switchRole{width:100%;margin:14px 0;min-height:43px;font-size:14px}.demoHint{font-size:13px;color:#516984;line-height:1.6;margin:0 3px}
+.inHand,.inHand .device{width:100%;height:100dvh}.inHand .device{padding-top:env(safe-area-inset-top)}.inHand .baseNav{padding-bottom:max(8px,env(safe-area-inset-bottom));min-height:calc(69px + env(safe-area-inset-bottom))}.inHand .baseNav .shoot{padding-bottom:2px}
+.gallery{padding:clamp(18px,3vw,40px);max-width:1770px;margin:auto}
+.deckHead,.deckTabs,.tile>div:first-child{display:flex;align-items:center}.deckHead{justify-content:space-between;gap:10px}.deckHead .inline{font-size:14px;font-weight:620;color:#526e93}.deckHead h1{font-size:27px;letter-spacing:-.05em;margin-top:6px}
+.deckTabs{gap:25px;border-bottom:1px solid #cdd7e4;margin:15px 0 20px}.deckTabs button{padding:13px 3px;font-size:16px;font-weight:580;color:#60748d;white-space:nowrap}.deckTabs button[aria-pressed=true]{box-shadow:inset 0 -3px #193458;font-weight:730;color:#183c65}
+.deckGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.5vw,45px);padding:0 6px}
+.tile{min-width:0;cursor:pointer}.tile>div:first-child{gap:9px;font-size:17px;font-weight:720;margin-bottom:20px}.tile>div:first-child svg{margin-left:auto;color:#517298}.tile>div:first-child span{color:#5d789d;font-size:15px}.tile .bezel{border-radius:clamp(18px,2.1vw,33px);pointer-events:none;box-shadow:0 0 0 5px #253b56,0 12px 24px #213b5515}
+.gallery footer{margin-top:23px;font-size:14px;color:#57708c}
+@media(max-width:1030px){.workbench{grid-template-columns:190px minmax(285px,1fr) 222px;gap:14px;padding:12px}.tune,.noteCard{padding:15px}.reviewLogo b{font-size:16px}.reviewLogo small{font-size:12px}.reviewLogo{gap:8px;padding:0}.leftMenu{padding-inline:9px}.choices button{padding:0 4px;font-size:12.5px}.tune .choices>div{margin-bottom:0}.deckGrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px;column-gap:36px}.tune h3{font-size:16px}}
+@media(max-width:785px){.workbench{grid-template-columns:210px 1fr}.rightMenu{display:none}}
+@media(min-width:681px) and (max-height:850px){
+ .leftMenu{padding-block:13px 9px}.allScreens{margin:11px 2px 0;padding:9px 13px}.jumpList h4{margin:9px 12px 2px}.jumpList button{min-height:clamp(26px,3.86vh,33px);font-size:13.5px;padding:3px 12px}
+ .tune,.noteCard{padding:16px}.tune{padding-bottom:4px;margin-top:12px}.noteCard h2{margin:4px 0 6px;font-size:21px}.noteCard p{line-height:1.48}.tune .flexBetween{padding-bottom:10px}.tune .choices>div{margin:10px 0}.tune .choices b{margin-bottom:4px}.switchRole{margin:11px 0}.demoHint{line-height:1.45}
+}
+@media(max-width:680px){.gallery{padding:16px 12px}.deckGrid{column-gap:16px;padding:0 4px}.deckHead h1{font-size:20px}.deckHead .inline{font-size:12px}.deckHead .outline{font-size:12px;min-height:40px;padding:6px 8px}.deckTabs{gap:4px;justify-content:space-between}.deckTabs button{padding:9px 0;font-size:clamp(11.5px,3.2vw,15px)}.tile>div:first-child{font-size:13.5px;gap:4px;margin-bottom:13px}.tile>div:first-child span{font-size:12px}.tile>div:first-child svg{display:none}.tile .bezel{box-shadow:0 0 0 3px #243850;border-radius:14px}.gallery footer{font-size:12px}.inHand .login input,.inHand .login select{font-size:16px}}
+.segment{display:flex;padding:4px;border-radius:10px;background:#edf1f6}
+.segment button{flex:1;display:block;text-align:center;border-radius:7px;min-height:36px;font-size:14px;font-weight:600;color:#566880}.segment button[aria-pressed=true]{background:white;color:#1a4c86;box-shadow:0 1px 4px #254c7c16;font-weight:730}
+.choices>div{margin:13px 0}.choices b{font-size:13.5px;font-weight:650;display:block;margin-bottom:6px}.choices button{font-size:13px}
+
+.stage{grid-template-columns:minmax(0,1fr)}.stage,.arrowbar,.reviewLogo>div,.rightMenu,.jumpList{min-width:0}
+.leftMenu{max-height:calc(100dvh - 38px)}.arrowbar{max-width:100%}.arrowbar button{white-space:nowrap}
+.reviewLogo b{letter-spacing:-.04em}.jumpList button{min-height:39px}
+.mark,.glyph{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:#eaf1fb;color:#245085}
+.mark{background:var(--navy);color:var(--yellow)}.device .mark{width:32px;height:32px;border-radius:9px}
+.rightMenu .tune{padding-bottom:6px}.switchRole,.outline,.primary,.gold,.iconBtn,.textBtn{display:flex;align-items:center}
+.stage .bezel{max-width:100%}.deckTabs{overflow-x:auto}.deckTabs button{min-height:44px}.tile>div:first-child{display:flex;align-items:center;font-weight:700}
+.tile:focus-visible{outline:3px solid #3661a1;outline-offset:8px;border-radius:14px}
+.tile .bezel{width:100%}.bar button:last-child{margin-left:auto}.bar h1{flex:1}
+dialog{width:min(94vw,402px);max-height:92dvh;padding:20px;border:0;border-radius:20px;color:var(--ink);background:white;box-shadow:0 10px 40px #142c451f}
+dialog::backdrop{background:#0a193553}dialog h2{font-size:19px}dialog h3{margin:10px 0;font-size:16px}dialog .outline{width:100%;margin-top:12px}
+dialog p{font-size:14px;line-height:1.6;color:#4a5d75;margin:7px 0 16px}
+dialog .segment button{min-height:42px}.choices .segment button{cursor:pointer}.choices .segment button:hover{color:#174d98}
+@media(min-width:681px) and (max-width:815px){.workbench{grid-template-columns:200px 1fr}.rightMenu{display:none}}
+@media(min-width:681px) and (max-height:580px){.workbench{min-height:560px}}
+@media(max-width:680px){.inHand .device{padding-bottom:env(safe-area-inset-bottom)}.deckTabs{justify-content:start;gap:20px}.deckTabs button{font-size:15px}.deckHead h1{font-size:18px}}
+
+:root{--navy:#23231f;--yellow:#ff6b35;--line:#deded8;--blue:#262521;--ink:#21211f}
+body{background:#eeede8}.mark{background:#fa5424;color:#191917;font-weight:900;font-size:28px}.demoHint{margin-top:14px}
+.leftMenu,.noteCard,.tune{border-color:#dfdfd7}
+.jumpList button[aria-pressed=true]{background:#ffeadf;color:#833015}.jumpList button[aria-pressed=true] span{color:#b2390a}
+.bezel,.tile .bezel{box-shadow:0 0 0 5px #232320,0 16px 30px #463f331a}
+.device{--hot:#ff5826;--cream:#faf7ed;--soft:#f0ecdf;--black:#201f1b;--sub:#686558;--paper:#fffdf6;color:var(--black);background:var(--cream);font-size:16px;font-weight:520;letter-spacing:-.035em}
+.device.olive{--hot:#bdd94a}.device.bold{font-size:17px}.device.hard *{border-radius:0!important}
+.device b,.device strong,.device h2,.device h3{font-weight:780}
+.topline,.between,.mini,.actionLine,.dots,.counter,.dchoice,.times,.stamp,.plabel{display:flex;align-items:center}
+.topline{padding:0 14px 0 20px;min-height:62px;gap:10px;border-bottom:1px solid #25241c25}
+.topline .iconBtn{margin-left:auto}.topline .iconBtn:first-child{margin:0 0 0 -11px;width:32px}
+.wordmark{font:1000 25px/1 Arial,sans-serif;letter-spacing:-1.7px}.rosette{color:var(--hot);margin-right:5px;vertical-align:-4px}
+.smallcap{font:700 11px/1.25 Arial,sans-serif;letter-spacing:.115em}.topline .smallcap{margin-left:auto;font-size:10px}
+.inner{padding:22px 21px 24px}.between,.actionLine{justify-content:space-between}.between{gap:10px}
+.device h2{font-size:1.93em;line-height:1.19;letter-spacing:-.057em;margin:9px 0 18px}
+.device h3{font-size:1.2em;letter-spacing:-.04em}.sub{font-size:.88em;color:var(--sub);line-height:1.5}.device .tiny{font-size:.8em;color:var(--sub);line-height:1.5}
+.device .foot{padding:13px 20px 17px;border-top:1px solid #25241c24;background:inherit}
+.cta{background:var(--black);border-radius:12px;display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 19px;height:57px;color:white;font-size:1.03em;font-weight:760}
+.cta span{display:flex;align-items:center;gap:9px}.cta strong{color:var(--hot)}
+.poster{width:100%;display:block;border-radius:13px;overflow:hidden}.poster svg{width:100%;height:100%;display:block}
+.heroArt{aspect-ratio:1.45;margin-bottom:19px}
+.studioOpts{display:flex;gap:8px;margin:0 0 16px}.studioOpts button{min-height:42px;background:transparent;border-radius:40px;border:1px solid #aca99c;padding:0 15px;font-size:.9em;font-weight:690}.studioOpts [aria-pressed=true]{color:white;background:var(--black);border-color:var(--black)}
+.cover h3{font-size:1.53em;margin:5px 0}.cover p{margin:7px 0}
+.priceLine{margin-top:14px;padding-top:14px;border-top:1px solid #d6d3c9}.priceLine b{font-size:1.24em}
+.mini{gap:14px;padding:13px;background:var(--soft);border-radius:12px}.mini .poster{width:73px;height:74px;flex-shrink:0;border-radius:8px}.mini b{display:block;font-size:1.05em;margin-bottom:4px}.mini .sub{font-size:.84em}
+.piece{margin-top:24px}.plabel{justify-content:space-between;margin-bottom:12px}.plabel b{font-size:1.09em}.cal{display:flex;gap:5px}
+.day{flex:1;padding:9px 0 10px;text-align:center;border:1px solid #d9d6cc;border-radius:10px;line-height:1.4}.day span{display:block;font-size:.82em}.day b{display:block;margin-top:4px;font-size:1.18em}
+.times{gap:8px}.times button{flex:1;height:47px;text-align:center;border:1px solid #d9d6cc;border-radius:9px;font-weight:670}.day[aria-pressed=true]{background:var(--hot);border-color:var(--hot)}.times [aria-pressed=true]{background:var(--black);border-color:var(--black);color:white}
+.counter{gap:13px}.counter button{height:42px;width:42px;text-align:center;border:1px solid #c8c5b9;border-radius:50%}.counter button:disabled{opacity:.3}
+.total{border-top:1px solid #26251f3d;padding-top:16px;margin-top:21px}.total b{font-size:1.34em}
+.reviewArt{height:168px;border-radius:12px 12px 0 0}.paper{background:var(--paper);border:1px solid #dedacb;border-radius:0 0 12px 12px;padding:15px 18px 17px}.paper h3{margin-bottom:12px}.paper .between,.pass .between{padding:6px 0;font-size:.95em}
+.edit{font-size:.91em;font-weight:680;text-decoration:underline;text-underline-offset:4px;padding:12px 0}.priceBlock{margin:3px 0 15px}.priceBlock h3{font-size:1.48em}
+.done{background:var(--hot);color:var(--black);height:100%;display:flex;flex-direction:column}
+.done .rosette{color:var(--black)}.done .inner{padding:26px 24px 20px}.done h2{font-size:2.18em;line-height:1.14;margin-top:12px}
+.pass{background:var(--cream);border-radius:14px;margin-top:25px;box-shadow:0 6px 14px #04121512;overflow:hidden}.passBody{padding:18px 20px 15px}
+.pass h3{font-size:1.42em;margin:5px 0 8px}.stub{position:relative;padding:18px 22px 12px;border-top:2px dashed #c2bfb2}
+.stub::before,.stub::after{content:'';display:block;position:absolute;top:-12px;left:-11px;background:var(--hot);width:22px;height:22px;border-radius:50%}.stub::after{left:auto;right:-11px}
+.code{background:repeating-linear-gradient(90deg,#151511 0 2px,transparent 2px 5px,#151511 5px 6px,transparent 6px 7px,#151511 7px 11px,transparent 11px 14px,#151511 14px 16px,transparent 16px 18px,#151511 18px 19px,transparent 19px 20px,#151511 20px 24px,transparent 24px 27px,#151511 27px 28px,transparent 28px 31px);height:43px;margin-bottom:6px}
+@container(max-width:365px){.inner,.done .inner{padding-inline:15px}.studioOpts button{padding-inline:10px}.device h2{font-size:1.72em}.cta{font-size:.94em;padding:0 14px}.mini{gap:10px}.mini .poster{width:55px;height:60px}.passBody{padding:13px}.day b{font-size:1em}.cal{gap:3px}}
+</style></head><body>
+<div id="app"></div><dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<script>
+'use strict';
+const ICONS={"left": "<path d=\"m15 5-7 7 7 7\"/>", "right": "<path d=\"m9 6 6 6-6 6\"/>", "home": "<path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z\"/>", "check": "<path stroke-width=\"3\" d=\"m4 12 5 5 11-11\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.3\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.3\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.3\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.3\"/>", "expand": "<path d=\"M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6\"/>", "refresh": "<path d=\"M3.2 10a9 9 0 1 1 1.3 7M3 4v6h6\"/>", "swap": "<path d=\"M3 7h17l-4-4m5 14H4l4 4\"/>", "sliders": "<path d=\"M4 7h3m4 0h9M4 17h9m4 0h3\"/><circle cx=\"9\" cy=\"7\" r=\"2\"/><circle cx=\"15\" cy=\"17\" r=\"2\"/>", "box": "<path d=\"M12 2 2.5 7v10L12 22l9.5-5V7L12 2Zm0 10L2.5 7m9.5 5 9.5-5M12 12v10m4.75-12.5-9.5-5\"/>", "close": "<path d=\"m5 5 14 14M5 19 19 5\"/>", "minus": "<path d=\"M5 12h14\"/>", "plus": "<path d=\"M5 12h14M12 5v14\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 6v6l4 2\"/>", "pin": "<path d=\"M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.7\"/>", "settings": "<path d=\"m10 2-.7 2.3-2.1.9L5 4.3 2.8 8l1.7 1.9v3.7L2.8 16 5 19.7l2.4-.9 2.1.9L10 22h4l.7-2.3 2.1-.9 2.2.9 2.2-3.7-1.7-2v-4L21.2 8 19 4.3l-2.2.9-2.1-.9L14 2Z\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/>", "warning": "<path d=\"M10.27 4 2 18.2C1.25 19.5 2 21 3.7 21h16.6c1.7 0 2.45-1.5 1.7-2.8L13.73 4c-.86-1.6-2.6-1.6-3.46 0Z\"/><path d=\"M12 9v4.5m0 3.2v.15\"/>"}
+function ico(n,s=20){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||ICONS.info}</svg>`}
+
+/* 검토 틀. 화면 수와 메뉴, 전체 보기 탭은 screens에서 계산한다. */
+const $=s=>document.querySelector(s)
+const escapeText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const number=i=>String(i+1).padStart(2,'0')
+const atPhone=matchMedia('(max-width:680px)')
+const logo=()=>`<span class="mark">✳</span>`
+const frame=html=>`<div class="bezel"><div class="device ${deviceClass()}">${html}</div></div>`
+const button=(label,fn,cls='outline')=>`<button type="button" class="${cls}" onclick="${fn}">${label}</button>`
+const tool=(key,label,action)=>`<button type="button" class="iconBtn" aria-label="${label}" onclick="${action}">${ico(key,22)}</button>`
+const more=()=>tool('settings','시안 설정','settingsDialog()')
+let gallery='',active=0
+function preferences(){
+ return `<div class="flexBetween"><h3>${ico('sliders',18)} 세부 조정</h3>${button('초기화','startOver()','')}</div>
+ <div class="choices">${controls.map(([key,title,labels])=>`<div><b>${title}</b><div role="group" aria-label="${title}" class="segment">${labels.map((label,i)=>`<button aria-pressed="${opts[key]===i}" onclick="choose('${key}',${i})">${label}</button>`).join('')}</div></div>`).join('')}</div>`
+}
+function choose(k,i){
+ opts[k]=i
+ const y=$('.device .scroll')?.scrollTop||0
+ const open=$('#panel').open
+ render()
+ if($('.device .scroll'))$('.device .scroll').scrollTop=y
+ if(open)settingsDialog()
+}
+function settingsDialog(){
+ const p=$('#panel'),v=screens[active]
+ p.innerHTML=`<div class="flexBetween"><h2 id="panelTitle">${number(active)}　${v.title}</h2>${tool('close','닫기',"closeDialog()")}</div>
+ <p>${v.note}</p>${preferences()}${roleControl()}
+ ${button(`${ico('grid',17)}전체 시안 보기`,'showGallery()')}<p>${notice}</p>
+ ${button('시안으로 돌아가기','closeDialog()','primary')}`
+ if(!p.open)p.showModal()
+}
+function closeDialog(){$('#panel').close()}
+function showGallery(group=screens[active].group){
+ closeDialog();gallery=group;render();window.scrollTo(0,0)
+}
+function hideGallery(){gallery='';render();window.scrollTo(0,0)}
+function deck(){
+ const groups=[...new Set(screens.map(s=>s.group))]
+ return `<main class="gallery"><div class="deckHead"><div><div class="inline">${logo()}${project}</div><h1>모바일 세부 조정안</h1></div>
+ ${button(ico('left',16)+'시안으로 돌아가기','hideGallery()')}</div>
+ <div class="deckTabs">${groups.map((g,i)=>`<button aria-pressed="${g===gallery}" onclick="showGallery(screens[${screens.findIndex(s=>s.group===g)}].group)">${g}</button>`).join('')}</div>
+ <div class="deckGrid">${screens.map((v,i)=>v.group!==gallery?'':`<section class="tile" tabindex="0" role="button" aria-label="${number(i)} ${v.title} 열기" onclick="jump(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><div><span>${number(i)}</span>${v.title}${ico('expand',16)}</div>
+ ${frame(`<div class="screen" inert>${v.draw(example(i))}</div>`)}</section>`).join('')}</div>
+ <footer>화면을 누르면 해당 단계를 조작할 수 있습니다. 전체 보기에는 예시 데이터가 표시됩니다.</footer></main>`
+}
+function workbench(){
+ const v=screens[active],current=screenTitle()
+ return `<div class="workbench">
+ <aside class="leftMenu"><div class="reviewLogo">${logo()}<div><b>${project}</b><small>모바일 세부 조정안</small></div></div>
+ <button class="allScreens" onclick="showGallery()">${ico('grid',17)}전체 시안 보기 ${ico('right',15)}</button>
+ <nav class="jumpList" aria-label="화면 목록">${screens.map((s,i)=>`${screens[i-1]?.group!==s.group?`<h4>${s.group}</h4>`:''}<button aria-pressed="${active===i}" onclick="jump(${i})"><span>${number(i)}</span>${s.title}</button>`).join('')}</nav></aside>
+ <main class="stage">${frame(phoneBody())}
+ <div class="arrowbar">${tool('left','이전 시안','step(-1)')}${button(`${number(active)}　${current}　/　${screens.length}`,'showGallery()','')}${tool('right','다음 시안','step(1)')}</div></main>
+ <aside class="rightMenu"><div class="noteCard"><span class="reviewLabel">${roleTitle()} · ${number(active)}</span><h2>${current}</h2><p>${v.note}</p></div>
+ <section class="tune">${preferences()}</section>${roleControl()}<p class="demoHint">${notice}</p></aside></div>`
+}
+function fit(){
+ document.querySelectorAll('.bezel').forEach(b=>{
+  const zoom=gallery?b.clientWidth/390:Math.min(1.08,Math.max(468,innerHeight-100)/844,(b.parentElement.clientWidth-24)/390)
+  if(!gallery)b.style.width=390*zoom+'px'
+  b.style.height=844*zoom+'px'
+  b.firstElementChild.style.transform=`scale(${zoom})`
+ })
+}
+function render(){
+ let l=$('.jumpList')?.scrollTop||0,r=$('.rightMenu')?.scrollTop||0
+ $('#app').innerHTML=gallery?deck():atPhone.matches?`<main class="inHand"><div class="device ${deviceClass()}">${phoneBody()}</div></main>`:workbench()
+ fit()
+ if($('.jumpList')){
+  const n=$('.jumpList'),a=n.querySelector('[aria-pressed=true]')
+  n.scrollTop=l;$('.rightMenu').scrollTop=r
+  const b=a.getBoundingClientRect(),c=n.getBoundingClientRect()
+  if(b.top<c.top)n.scrollTop+=b.top-c.top
+  if(b.bottom>c.bottom)n.scrollTop+=b.bottom-c.bottom
+ }
+ if(gallery)$('.deckTabs [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function step(d){jump((active+d+screens.length)%screens.length)}
+window.addEventListener('resize',fit)
+atPhone.addEventListener('change',render)
+document.addEventListener('keydown',e=>{
+ if($('#panel').open||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if(e.key==='Escape'&&gallery)hideGallery()
+ if(!gallery&&!atPhone.matches&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)
+})
+
+
+const project='공예 클래스 예약', notice='가상의 클래스입니다. 실제 예약이나 결제가 진행되지 않습니다.'
+const controls=[['color','강조색',['오렌지','라임']],['shape','모서리',['둥글게','각지게']],['text','본문 크기',['기본','크게']]]
+const opts={},deviceClass=()=>[opts.color?'olive':'',opts.shape?'hard':'',opts.text?'bold':''].join(' ')
+const roleControl=()=>'',roleTitle=()=>'수강생',screenTitle=()=>screens[active].title
+const screens=[
+ {group:'클래스 예약',title:'클래스 선택',note:'세 가지 공예 중 마음에 드는 분야를 골라 보세요. 작품과 수업 설명, 참가비가 함께 바뀝니다.',draw:classes},
+ {group:'클래스 예약',title:'일정과 인원',note:'날짜와 시작 시간을 고르고 인원을 조절하세요. 아래에서 전체 참가비를 확인할 수 있습니다.',draw:schedule},
+ {group:'클래스 예약',title:'예약 확인',note:'참가비와 일정을 검토하고 변경할 수 있습니다. 이 예시에서는 별도 결제가 없습니다.',draw:confirmBooking},
+ {group:'클래스 예약',title:'예약 완료',note:'선택한 클래스와 날짜, 인원이 입장권에 표시됩니다. 예시 입장권은 실제로 사용할 수 없습니다.',draw:complete}
+]
+const catalog=[
+ ['판화','종이 위의 정원','서울 성수동','고무판에 식물의 실루엣을 새기고, 두 가지 색으로 나만의 아트 프린트를 찍어 봅니다.',42000,'BLOCK PRINT'],
+ ['도예','한 손에 담기는 잔','서울 연희동','손으로 점토를 빚고 숟가락으로 표면을 다듬으며 나만의 작은 찻잔을 완성합니다.',55000,'CERAMICS'],
+ ['직조','실로 그리는 풍경','서울 합정동','색실을 고르고 작은 베틀에 한 줄씩 엮어 포근한 벽 장식을 만듭니다.',48000,'WEAVING']
+]
+let model
+function startOver(){Object.assign(opts,{color:0,shape:0,text:0});model={id:0,day:5,time:1,count:2};jump(0)}
+function jump(i){active=i;gallery='';closeDialog();render();window.scrollTo(0,0)}
+function change(k,i){const y=$('.screen .scroll').scrollTop;model[k]=i;render();$('.screen .scroll').scrollTop=y}
+function phoneBody(){return `<div class="screen">${screens[active].draw(model)}</div>`}
+const example=()=>({...model})
+const money=n=>n.toLocaleString('ko-KR')+'원'
+const when=m=>`3월 ${15+m.day}일 (${days[m.day]})`,days=[...'월화수목금토일'],times=['10:00','14:00','17:00']
+const price=m=>money(catalog[m.id][4]*m.count)
+function flower(x,y,r,c,center,n=10,rot=0){
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${r/100})" fill="${c}">${Array.from({length:n},(_,i)=>`<ellipse cy="-50" rx="${135/n+7}" ry="51" transform="rotate(${i*360/n})"/>`).join('')}<circle r="22" fill="${center}"/></g>`
+}
+function poster(i,cls=''){
+ let c='var(--hot)',a='#20211c',w='#fff8dd'
+ const art=[
+ `<path d="M127 170q105 39 53 173m175-205Q317 225 334 335" stroke="${a}" stroke-width="8" fill="none"/>
+ <path fill="${a}" d="M199 304Q51 320 15 214Q143 202 199 304M199 290Q185 189 284 179Q276 251 199 290M329 275Q382 168 483 213Q446 288 329 275M332 311Q307 235 235 258Q257 330 332 311"/>
+ ${flower(128,99,140,a,w,12,12)}${flower(363,80,112,w,a,7,24)}
+ ${flower(286,316,72,w,a,9,15)}<circle cx="252" cy="48" r="12" fill="${w}"/>`,
+ `<path fill="${w}" d="M-10 222 500 127V340H-10Z"/><ellipse cx="207" cy="245" rx="179" ry="35" fill="${a}"/>
+ <path d="M127 104Q132 229 184 249H283Q340 225 345 104Z" fill="${c}"/><ellipse cx="236" cy="104" rx="109" ry="37" fill="${w}"/><ellipse cx="236" cy="106" rx="98" ry="28" fill="${a}"/><path d="M334 134Q430 99 389 185Q374 216 312 205" fill="none" stroke="${c}" stroke-width="23"/>
+ ${flower(228,188,42,w,a,7)}`,
+ `${Array.from({length:18},(_,j)=>`<path d="M-20 ${j*21-80}q118 -105 255 0t270 0" stroke="${[c,w,'#efafcb','#387354'][Math.floor(j/5)]}" fill="none" stroke-width="19"/>`).join('')}${Array.from({length:40},(_,j)=>`<path stroke="#131914" stroke-opacity=".21" stroke-width="3" d="M${j*12} 0v330"/>`).join('')}`]
+ return `<div class="poster ${cls}"><svg viewBox="0 0 480 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="480" height="330" fill="${[c,'#949bc8',a][i]}"/>${art[i]}</svg></div>`
+}
+function head(back){
+ return `<header class="topline">${back===undefined?'':tool('left','이전 단계',`jump(${back})`)}<span class="wordmark"><svg class="rosette" width="25" height="25" viewBox="0 0 100 100" aria-hidden="true">${flower(50,50,50,'currentColor','currentColor',8)}</svg>MOYA</span><span class="smallcap">SEOUL&nbsp; / &nbsp;2027</span>${more()}</header>`
+}
+function footer(a,b,fn){
+ return `<div class="foot"><button class="cta" onclick="${fn}"><span>${a}</span><span>${b}${ico('right',18)}</span></button></div>`
+}
+const page=(top,body,foot)=>`${top}<div class="scroll inner">${body}</div>${foot}`
+function classes(m){
+ const [cat,title,place,desc,p,en]=catalog[m.id]
+ return page(head(),`<div class="between"><div class="smallcap">WORKSHOP SERIES</div><b class="smallcap">01 — 03</b></div><h2>주말의 공예실</h2>
+ <div class="studioOpts">${catalog.map(([tag],i)=>`<button aria-pressed="${i===m.id}" onclick="change('id',${i})">${tag}</button>`).join('')}</div>
+ ${poster(m.id,'heroArt')}
+ <div class="cover"><div class="between smallcap"><span>NO. ${number(m.id)} &nbsp;/&nbsp; ${en}</span><span>${place}</span></div>
+ <h3>${title}</h3><p class="sub">${desc}</p></div>
+ <div class="priceLine between"><span class="sub">90분 · 재료비 포함</span><b>${money(p)} <small>/ 인</small></b></div>`,footer('일정 선택하기','',`jump(1)`))
+}
+function schedule(m){
+ const [cat,title,place,desc,p]=catalog[m.id]
+ const pick=(arr,key,f)=>arr.map((v,i)=>`<button class="${key==='day'?'day':''}" aria-pressed="${m[key]===i}" onclick="change('${key}',${i})">${f(v,i)}</button>`).join('')
+ return page(head(0),`<div class="smallcap">BOOK A WORKSHOP</div><h2>언제 오시나요?</h2>
+ <div class="mini">${poster(m.id)}<div><b>${title}</b><span class="sub">${place} · 90분</span></div></div>
+ <div class="piece"><div class="plabel"><b>2027년 3월</b><span class="sub">수업일 선택</span></div><div class="cal">${pick(days,'day',(v,i)=>`<span>${v}</span><b>${15+i}</b>`)}</div></div>
+ <div class="piece"><div class="plabel"><b>시작 시간</b></div><div class="times">${pick(times,'time',v=>v)}</div></div>
+ <div class="piece between"><div><b>참여 인원</b><div class="sub">최대 4명</div></div><div class="counter"><button aria-label="인원 줄이기" onclick="change('count',${m.count-1})" ${m.count===1?'disabled':''}>${ico('minus')}</button><b>${m.count}명</b><button aria-label="인원 늘리기" onclick="change('count',${m.count+1})" ${m.count===4?'disabled':''}>${ico('plus')}</button></div></div>
+ <div class="between total"><div class="sub">${money(p)} × ${m.count}명</div><b>${price(m)}</b></div>`,footer('예약 내용 확인','',`jump(2)`))
+}
+const line=(k,v)=>`<div class="between"><span class="sub">${k}</span><b>${v}</b></div>`
+function confirmBooking(m){
+ const [cat,title,place,desc,p]=catalog[m.id]
+ return page(head(1),`<div class="smallcap">YOUR BOOKING</div><h2>예약 내용을<br>확인해 주세요.</h2>
+ ${poster(m.id,'reviewArt')}<section class="paper"><h3>${title}</h3>${line('장소',place)}${line('일정',when(m)+' · '+times[m.time])}${line('인원',m.count+'명')}</section>
+ <div class="between"><button class="edit" onclick="jump(0)">클래스 변경</button><button class="edit" onclick="jump(1)">일정·인원 변경</button></div>
+ <div class="between priceBlock total"><b>총 참가비</b><h3>${price(m)}</h3></div><p class="tiny">재료비가 포함된 금액입니다. 시안에서는 실제 예약과 결제가 진행되지 않습니다.</p>`,footer('예약 확정하기','',`jump(3)`))
+}
+function complete(m){
+ const [cat,title,place,desc,p,en]=catalog[m.id]
+ return `<div class="done">${page(head(),`<div class="smallcap">BOOKING CONFIRMED</div><h2>예약이<br>완료됐어요!</h2>
+ <section class="pass"><div class="passBody"><div class="between"><span class="smallcap">ADMIT &nbsp;${number(m.count-1)}</span><span class="smallcap">${en}</span></div>
+ <h3>${title}</h3>${line('날짜',when(m))}${line('시작 시간',times[m.time])}${line('장소',place)}${line('인원',m.count+'명')}${line('총 참가비',price(m))}</div>
+ <div class="stub"><div class="code" aria-hidden="true"></div><div class="between"><span class="smallcap">MY–03${m.day+15}–0${m.id+1}</span><b class="smallcap">SAMPLE</b></div></div></section>
+ <p style="text-align:center;font-size:.83em;font-weight:630;margin-top:15px">시안용 입장권입니다. 실제로 사용할 수 없습니다.</p>`,footer('클래스 다시 보기','',`jump(0)`))}</div>`
+}
+startOver()
+
+</script></body></html>

@@ -1,52 +1,64 @@
-# mobile-mockup · 모바일 시안 제작
+# mobile-mockup
 
-모바일 앱의 여러 화면을 직접 눌러 볼 수 있는 **HTML 파일 하나**로 만드는 스킬입니다. PC에서는 화면을 나란히 비교하고, 휴대폰에서는 실제 사용 순서대로 입력과 결과를 확인합니다.
+만들고 싶은 앱을 말로 설명하면 **휴대폰에서 직접 눌러 볼 수 있는 HTML 시안 한 파일**을 만드는 Codex 스킬입니다.
 
-[실행 예시 다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/skills/mobile-mockup/Mobile-Review.html) · [제작·검토 기준](./skills/mobile-mockup/Mobile-Review-Guide.md) · [스킬 지침](./skills/mobile-mockup/SKILL.md)
+> 공예 수업 예약 앱을 만들어 줘. 수업과 시간을 고르고 인원을 바꾸면, 바뀐 금액이 마지막 입장권에도 나오게 해 줘.
 
-## 설치 없이 예시 둘러보기
+[![공예 수업 예약 시안. 판화 수업을 고르고, 날짜와 인원을 정하고, 예약 내역을 확인하면 입장권이 나옵니다.](./docs/images/studio-flow.png)](https://ps-neko.github.io/mobile-mockup/#studio)
 
-[Mobile-Review.html](./skills/mobile-mockup/Mobile-Review.html)을 다운로드한 뒤 브라우저에서 여세요. 별도 서버나 로그인이 필요하지 않습니다.
+**[공예 수업 예약 체험하기 ↗](https://ps-neko.github.io/mobile-mockup/#studio)**　·　[자재 입고 체험하기](https://ps-neko.github.io/mobile-mockup/#inventory)　·　[설치 방법](#설치)
 
-1. **오늘의 입고**에서 고정 클램프를 선택합니다. 예정 수량은 12개입니다.
-2. **실제 수량 입력**에서 11개를 등록합니다. 등록 결과에 수량 차이가 −1개로 표시됩니다.
-3. **관리자로 전환**한 뒤 고정 클램프를 열어 **재확인 요청**을 누릅니다. 휴대폰에서는 상단 설정 버튼으로 역할을 바꿉니다.
-4. 입고 담당자로 돌아가 12개로 수정한 뒤 다시 등록합니다. 관리자로 승인하면 **처리 이력**에 12개와 승인 완료가 함께 표시됩니다.
+그림을 누르면 바로 시작합니다. **일정 선택하기**에서 인원을 2명에서 3명으로 늘려 보세요. 판화 수업의 총액이 84,000원에서 126,000원으로 바뀌고 마지막 입장권에도 3명이 표시됩니다.
 
-8개 화면과 자재 정보는 모두 예시입니다. 입력 내용은 서버로 전송되지 않으며 초기화하거나 새로고침하면 사라집니다.
+## 회의 중에 바로 바꿔 볼 수 있습니다
 
-## Codex에 설치하기
+“글자가 더 크면 어떨까요?” PC 오른쪽에서 **크게**를 누르면 바로 비교할 수 있습니다. 왼쪽에서 **전체 시안 보기**를 누르면 여러 화면을 한눈에 보고, 그중 하나를 골라 해당 단계부터 다시 조작할 수 있습니다.
 
-스킬 설치 기능을 사용할 수 있는 Codex에서 아래 문장을 입력합니다.
+[![자재 입고 시안에서 네이비를 딥그린으로 바꾸고, 글자를 키운 다음 전체 화면을 비교하는 과정](./docs/images/controls.gif)](https://ps-neko.github.io/mobile-mockup/#inventory)
+
+휴대폰으로 열면 좌우 패널이 사라지고 앱이 화면을 채웁니다. 시안을 파일로 받아 브라우저에서 열면 서버 없이도 같은 흐름을 확인할 수 있습니다.
+
+## 담당자와 관리자가 같은 건을 처리한다면
+
+> 입고 예정은 12개인데 11개만 도착했어. 관리자가 재확인을 요청하고 담당자가 수량을 고치면 승인할 수 있게 해 줘.
+
+[![오늘의 입고 목록, 11개 입력, 관리자 수량 차이 확인, 12개로 수정 후 승인한 결과](./docs/images/inventory-flow.png)](https://ps-neko.github.io/mobile-mockup/#inventory)
+
+[자재 입고 시안 열기 ↗](https://ps-neko.github.io/mobile-mockup/#inventory)에서 **고정 클램프**를 골라 11개를 등록한 뒤 **관리자로 전환**해 보세요. 관리자는 1개 차이를 보고 재확인을 요청할 수 있습니다. 같은 창에서 담당자로 돌아가 12개로 수정하면 승인 결과까지 확인할 수 있습니다.
+
+두 예시는 가상 데이터를 씁니다. 실제 예약·결제·입고 처리는 일어나지 않으며, 입력값은 새로고침하면 초기화됩니다.
+
+## 설치
+
+Codex에서 아래 한 줄을 입력하세요.
 
 ```text
 $skill-installer Install the mobile-mockup skill from https://github.com/Ps-Neko/mobile-mockup/tree/main/skills/mobile-mockup
 ```
 
-직접 설치할 때는 [skills/mobile-mockup](./skills/mobile-mockup) 폴더 전체를 사용하세요. 지침, HTML 예시, 검토 기준서가 함께 있어야 합니다.
+## 내 앱에 쓰기
 
-## 요청 예시
+만들 때는 **누가 어떤 작업을 끝내야 하는지**, 고칠 때는 **어디까지 바꿀지** 적으면 됩니다.
 
 ```text
-$mobile-mockup 회의실 예약 앱 시안을 만들어 줘.
-빈 시간 조회부터 예약, 변경, 취소까지 연결하고, 시간 표시 방식을 바꿔 볼 수 있게 해 줘.
+$mobile-mockup 회의실 예약 앱을 만들어 줘. 직원이 빈 시간을 찾고,
+예약을 변경하거나 취소한 뒤 남은 예약을 확인할 수 있게 해 줘.
 ```
 
 ```text
-$mobile-mockup 첨부한 앱에서 로그인 화면만 수정해 줘.
-입력 방식을 두 가지로 비교하고 나머지 화면과 이동 순서는 유지해 줘.
+$mobile-mockup 첨부한 앱의 로그인 화면만 수정해 줘.
+사번 입력과 작업반 선택 방식을 비교하게 하고, 로그인 이후 화면은 유지해 줘.
 ```
 
-| 검토 위치 | 할 수 있는 일 |
-| --- | --- |
-| PC 왼쪽 | 업무별 화면 목록에서 원하는 단계로 이동 |
-| PC 가운데 | 390 × 844 기준의 휴대폰에서 앱 조작, 이전·다음 시안 확인 |
-| PC 오른쪽 | 현재 화면 설명 확인, 옵션 변경, 초기화, 역할 전환 |
-| 전체 시안 보기 | 한 흐름을 최대 4열로 비교하고 원하는 화면을 선택해 조작 |
-| 화면 폭 680px 이하 | 검토 패널과 휴대폰 테두리를 숨기고 앱을 전체 화면으로 사용 |
+| 예시 | 화면 수 | HTML 파일 |
+| --- | ---: | --- |
+| 공예 수업 예약 | 4 | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Studio-Booking.html) |
+| 자재 입고 및 검토 | 8 | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/skills/mobile-mockup/Mobile-Review.html) |
+
+[스킬 지침](./skills/mobile-mockup/SKILL.md) · [제작·검토 기준](./skills/mobile-mockup/Mobile-Review-Guide.md) · [의견 남기기](https://github.com/Ps-Neko/mobile-mockup/issues/new)
 
 ## 제작 배경
 
-[Ps-Neko](https://github.com/Ps-Neko)가 모바일 시안 검토 방식과 요구사항을 정하고 ChatGPT의 도움을 받아 지침과 예시 코드를 만들었습니다. 개인 프로젝트이며 OpenAI 공식 배포 스킬은 아닙니다.
+[Ps-Neko](https://github.com/Ps-Neko)가 시안 검토 방식과 요구사항을 정하고 ChatGPT의 도움을 받아 지침과 예시 코드를 만들었습니다. OpenAI의 공식 배포 스킬이 아닌 개인 프로젝트입니다.
 
-K스타일의 `go`와 `max`는 별도로 설치한 경우 함께 사용할 수 있습니다. 이 저장소에는 K스타일 코드가 포함되어 있지 않으며 기본 시안 제작에는 K스타일이 필요하지 않습니다.
+[한국 앱 스타일의 화면을 만드는 K스타일](https://github.com/vmc-inner-circle/k-style-ui-ux)과 함께 쓸 수 있습니다. 두 스킬은 독립적으로 작동하며 이 저장소에는 K스타일의 코드나 이미지가 포함되어 있지 않습니다.
