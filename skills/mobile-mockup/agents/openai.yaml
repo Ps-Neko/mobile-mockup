@@ -1,0 +1,6 @@
+interface:
+  display_name: "모바일 시안 제작"
+  short_description: "PC에서 비교하고 휴대폰에서 직접 조작하는 단일 HTML 시안 제작"
+  default_prompt: "$mobile-mockup 주요 화면을 연결하고 전체 보기와 세부 조정이 가능한 모바일 시안을 만들어 줘."
+policy:
+  allow_implicit_invocation: true
