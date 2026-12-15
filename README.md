@@ -1,51 +1,36 @@
 # mobile-mockup
 
-만들고 싶은 앱을 말로 설명하면 **휴대폰에서 직접 눌러 볼 수 있는 HTML 시안 한 파일**을 만드는 Codex 스킬입니다.
+만들고 싶은 앱을 말로 설명하면 **휴대폰에서 직접 눌러 볼 수 있는 시안**을 HTML 파일 하나로 만들어 주는 Codex 스킬입니다.
 
-> 공예 수업 예약 앱을 만들어 줘. 수업과 시간을 고르고 인원을 바꾸면, 바뀐 금액이 마지막 입장권에도 나오게 해 줘.
+**[설치 없이 체험하기 ↗](https://ps-neko.github.io/mobile-mockup/#studio)**　·　[설치 방법](#설치)　·　[예시 3종 다운로드](#예시)
 
 [![공예 수업 예약 시안. 판화 수업을 고르고, 날짜와 인원을 정하고, 예약 내역을 확인하면 입장권이 나옵니다.](./docs/images/studio-flow.png)](https://ps-neko.github.io/mobile-mockup/#studio)
 
-**[공예 수업 예약 체험하기 ↗](https://ps-neko.github.io/mobile-mockup/#studio)**　·　[자재 입고 체험하기](https://ps-neko.github.io/mobile-mockup/#inventory)　·　[설치 방법](#설치)
-
-그림을 누르면 바로 시작합니다. **일정 선택하기**에서 인원을 2명에서 3명으로 늘려 보세요. 판화 수업의 총액이 84,000원에서 126,000원으로 바뀌고 마지막 입장권에도 3명이 표시됩니다.
-
-## 회의 중에 바로 바꿔 볼 수 있습니다
-
-“글자가 더 크면 어떨까요?” PC 오른쪽에서 **크게**를 누르면 바로 비교할 수 있습니다. 왼쪽에서 **전체 시안 보기**를 누르면 여러 화면을 한눈에 보고, 그중 하나를 골라 해당 단계부터 다시 조작할 수 있습니다.
-
-[![자재 입고 시안에서 네이비를 딥그린으로 바꾸고, 글자를 키운 다음 전체 화면을 비교하는 과정](./docs/images/controls.gif)](https://ps-neko.github.io/mobile-mockup/#inventory)
-
-휴대폰으로 열면 좌우 패널이 사라지고 앱이 화면을 채웁니다. 시안을 파일로 받아 브라우저에서 열면 서버 없이도 같은 흐름을 확인할 수 있습니다.
-
-## 담당자와 관리자가 같은 건을 처리한다면
-
-> 입고 예정은 12개인데 11개만 도착했어. 관리자가 재확인을 요청하고 담당자가 수량을 고치면 승인할 수 있게 해 줘.
-
-[![오늘의 입고 목록, 11개 입력, 관리자 수량 차이 확인, 12개로 수정 후 승인한 결과](./docs/images/inventory-flow.png)](https://ps-neko.github.io/mobile-mockup/#inventory)
-
-[자재 입고 시안 열기 ↗](https://ps-neko.github.io/mobile-mockup/#inventory)에서 **고정 클램프**를 골라 11개를 등록한 뒤 **관리자로 전환**해 보세요. 관리자는 1개 차이를 보고 재확인을 요청할 수 있습니다. 같은 창에서 담당자로 돌아가 12개로 수정하면 승인 결과까지 확인할 수 있습니다.
-
-| 예시 | 화면 수 | 원본 | HTML 파일 |
-| --- | ---: | --- | --- |
-| [회의실 예약 기본형](https://ps-neko.github.io/mobile-mockup/#starter) | 3 | [시작 템플릿](./skills/mobile-mockup/templates/starter/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Meeting-Room.html) |
-| [공예 수업 예약](https://ps-neko.github.io/mobile-mockup/#studio) | 4 | [예약과 금액 계산](./examples/studio/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Studio-Booking.html) |
-| [자재 입고 및 검토](https://ps-neko.github.io/mobile-mockup/#inventory) | 8 | [역할별 검토](./examples/inventory/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/skills/mobile-mockup/Mobile-Review.html) |
-
-세 예시는 가상 데이터를 씁니다. 실제 예약·결제·입고 처리는 일어나지 않으며, 입력값은 새로고침하면 초기화됩니다.
+판화 수업에서 **일정 선택하기**를 누르고 인원을 2명에서 3명으로 늘려 보세요. 총액이 84,000원에서 **126,000원**으로 바뀌고, 입장권에도 3명과 총액이 표시됩니다.
 
 ## 설치
 
-Codex에서 아래 한 줄을 입력하세요.
+**1.** Codex 대화창에 아래 명령을 붙여 넣으세요.
 
 ```text
 $skill-installer Install the mobile-mockup skill from https://github.com/Ps-Neko/mobile-mockup/tree/main/skills/mobile-mockup
 ```
 
-Codex CLI로 저장소 전체를 플러그인으로 설치하려면 아래 방법을 사용하세요. 두 방법 중 하나만 선택하면 됩니다.
+**2.** 설치 후 **어떤 앱을 만들지**, **무엇을 누르면 어떻게 바뀔지** 적어 보세요.
+
+```text
+$mobile-mockup 공예 수업 예약 시안을 만들어 줘.
+인원을 바꾸면 총액을 다시 계산하고, 입장권에 인원과 총액을 표시해 줘.
+```
+
+완성된 HTML을 브라우저에서 열면 됩니다. PC에서는 여러 화면을 비교하고 글자 크기와 색상을 바꿀 수 있습니다.
+
+[![자재 입고 시안에서 네이비를 딥그린으로 바꾸고, 글자를 키운 다음 전체 화면을 비교하는 과정](./docs/images/controls.gif)](https://ps-neko.github.io/mobile-mockup/#inventory)
 
 <details>
-<summary>플러그인으로 설치하기</summary>
+<summary>Codex CLI로 플러그인 전체 설치하기</summary>
+
+위의 스킬 설치 명령 대신 아래 명령을 사용하세요.
 
 ```sh
 git clone https://github.com/Ps-Neko/mobile-mockup.git
@@ -58,9 +43,27 @@ codex plugin add mobile-mockup@ps-neko-mobile
 
 </details>
 
-## 어디를 고치면 되나요?
+## 예시
 
-새 앱은 [회의실 예약 기본형](https://ps-neko.github.io/mobile-mockup/#starter)에서 시작할 수 있습니다. **마루 → 15:00 → 예약 확정하기 → 시간 변경**을 눌러 보세요. 방은 유지하고 시간만 바꿀 수 있습니다.
+| 바로 체험하기 | 화면 수 | 원본 | HTML 파일 |
+| --- | ---: | --- | --- |
+| [회의실 예약 기본형](https://ps-neko.github.io/mobile-mockup/#starter) | 3 | [시작 템플릿](./skills/mobile-mockup/templates/starter/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Meeting-Room.html) |
+| [공예 수업 예약](https://ps-neko.github.io/mobile-mockup/#studio) | 4 | [예약과 금액 계산](./examples/studio/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/docs/Studio-Booking.html) |
+| [자재 입고 및 검토](https://ps-neko.github.io/mobile-mockup/#inventory) | 8 | [역할별 검토](./examples/inventory/) | [다운로드](https://github.com/Ps-Neko/mobile-mockup/raw/refs/heads/main/skills/mobile-mockup/Mobile-Review.html) |
+
+가상 데이터로 체험합니다. 실제 예약·결제·입고는 처리되지 않으며 새로고침하면 초기화됩니다.
+
+<details>
+<summary>담당자와 관리자가 같은 건을 처리하는 과정 보기</summary>
+
+[![오늘의 입고 목록, 11개 입력, 관리자 수량 차이 확인, 12개로 수정 후 승인한 결과](./docs/images/inventory-flow.png)](https://ps-neko.github.io/mobile-mockup/#inventory)
+
+[자재 입고 시안](https://ps-neko.github.io/mobile-mockup/#inventory)에서 **고정 클램프**를 11개로 등록하고 관리자로 전환하세요. 재확인을 요청한 뒤 담당자로 돌아가 12개로 수정하면 관리자가 승인할 수 있습니다.
+
+</details>
+
+<details>
+<summary>요청서와 제작 파일 찾기</summary>
 
 | 하려는 일 | 시작할 곳 |
 | --- | --- |
@@ -73,8 +76,6 @@ codex plugin add mobile-mockup@ps-neko-mobile
 
 [스킬 지침](./skills/mobile-mockup/SKILL.md) · [제작·검토 기준](./skills/mobile-mockup/Mobile-Review-Guide.md) · [의견 남기기](https://github.com/Ps-Neko/mobile-mockup/issues/new/choose)
 
-## 제작 배경
+</details>
 
-[Ps-Neko](https://github.com/Ps-Neko)가 시안 검토 방식과 요구사항을 정하고 ChatGPT의 도움을 받아 지침과 예시 코드를 만들었습니다. Ps-Neko가 관리하는 개인 프로젝트입니다.
-
-[한국 앱 스타일의 화면을 만드는 K스타일](https://github.com/vmc-inner-circle/k-style-ui-ux)과 함께 쓸 수 있습니다. 두 스킬은 독립적으로 작동하며 이 저장소에는 K스타일의 코드나 이미지가 포함되어 있지 않습니다.
+[Ps-Neko](https://github.com/Ps-Neko)가 검토 방식을 기획하고 ChatGPT와 함께 만든 개인 프로젝트입니다. [K스타일](https://github.com/vmc-inner-circle/k-style-ui-ux)은 선택 사항입니다.
