@@ -1,0 +1,30 @@
+.device { --main:#006b5e; --wash:#ddf4ec; background:#f7f9fa; color:#152d32; font-size:16px }
+.device.blue { --main:#1e51b6; --wash:#e4edff }
+.device.large { font-size:19px }
+.device .bar { padding:0 10px 0 16px; gap:10px }
+.device .bar h1 { font-size:1.05em }
+.device .mark, .device .primary, .slots [aria-pressed=true] { color:white; background:var(--main) }
+.device .scroll { padding:32px 5% }
+.duration, .confirmed { color:var(--main); font-weight:700 }
+.device h2 { font-size:1.6em; margin:6px 0 24px; letter-spacing:-.05em }
+.room { display:flex; align-items:center; gap:14px; width:100%; padding:20px 14px; margin-bottom:12px }
+.room svg { margin-left:auto }
+.room strong { font-size:1.15em }
+.device small { display:block; color:#51656b; margin-top:5px }
+
+/* 테이블 위아래에 한 쌍씩 좌석을 그린다. */
+.plan { display:flex; justify-content:center; align-items:center; gap:3px; width:72px; height:72px;
+  flex:none; border-radius:14px; color:var(--main); background:var(--wash) }
+.plan i { width:8px; height:20px; background:currentColor; position:relative }
+.plan i + i { box-shadow:-3px 0 currentColor }
+.plan i::before { content:""; position:absolute; inset:-8px 0 auto; height:5px;
+  border-radius:2px; background:currentColor; box-shadow:0 31px currentColor }
+.slots { display:grid; grid-template-columns:repeat(auto-fit,minmax(82px,1fr)); gap:8px; margin-top:20px }
+.slots button { text-align:center; border:1px solid var(--line); border-radius:10px;
+  background:white; min-height:50px; font-weight:700 }
+.confirmed { padding:18px; background:var(--wash); border-radius:14px }
+.device footer { padding:12px 5% 18px; text-align:center }
+.device footer p { margin-bottom:12px; font-weight:650 }
+.device footer button { font-size:1em }
+.device .textBtn { color:var(--main) }
+.device footer small { margin-top:10px; font-size:.8em }

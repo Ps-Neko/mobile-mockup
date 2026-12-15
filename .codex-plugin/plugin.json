@@ -1,0 +1,20 @@
+{
+  "name": "mobile-mockup",
+  "version": "0.2.0",
+  "description": "PC에서는 여러 화면을 비교하고 휴대폰에서는 실제로 눌러 보는 HTML 시안을 만듭니다.",
+  "author": {
+    "name": "Ps-Neko",
+    "url": "https://github.com/Ps-Neko"
+  },
+  "homepage": "https://ps-neko.github.io/mobile-mockup/",
+  "repository": "https://github.com/Ps-Neko/mobile-mockup",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Mobile Mockup",
+    "shortDescription": "화면별 검토와 실시간 조정이 가능한 모바일 HTML 시안",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "회의실 예약 앱에서 방과 시간을 고르고, 예약을 변경할 수 있게 만들어 줘."
+    ]
+  }
+}

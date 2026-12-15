@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; form-action 'none'; base-uri 'none'">
+<title>{{title}}</title>
+<style>
+{{review.css}}
+{{app.css}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<script>
+'use strict';
+const spec = {{project.json}}
+{{icons.js}}
+{{review.js}}
+{{app.js}}
+
+const screens = spec.screens.map(screen => {
+  if (!Object.hasOwn(views, screen.key) || typeof views[screen.key] !== 'function') {
+    throw new Error('화면 함수가 없습니다. views.' + screen.key)
+  }
+  return { ...screen, draw: views[screen.key] }
+})
+startOver()
+</script>
+</body>
+</html>

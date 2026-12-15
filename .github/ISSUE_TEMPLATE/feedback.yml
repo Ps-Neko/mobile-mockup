@@ -1,0 +1,25 @@
+name: 시안 검토 의견
+description: 겪은 문제나 개선하고 싶은 동작을 알려 주세요.
+body:
+  - type: markdown
+    attributes:
+      value: 공개 게시판입니다. 회사명, 연락처, 내부 자료와 실제 고객 정보는 지우고 예시 값으로 설명해 주세요.
+  - type: input
+    id: location
+    attributes:
+      label: 어떤 시안의 어느 단계인가요?
+      placeholder: 공예 수업 예약 02 일정과 인원, 휴대폰
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 어떤 순서로 눌렀나요?
+      placeholder: 판화 선택 → 일정 선택하기 → 인원을 3명으로 변경
+  - type: textarea
+    id: result
+    attributes:
+      label: 현재 보이는 결과와 원하는 동작
+      placeholder: 인원을 바꾸면 화면 맨 아래 버튼에도 총액이 표시되면 좋겠습니다.
+    validations:
+      required: true

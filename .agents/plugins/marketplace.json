@@ -1,0 +1,20 @@
+{
+  "name": "ps-neko-mobile",
+  "interface": {
+    "displayName": "Ps-Neko · Mobile Mockup"
+  },
+  "plugins": [
+    {
+      "name": "mobile-mockup",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
